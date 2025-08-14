@@ -1,0 +1,1 @@
+start /min cmd /c "cd /d C:\Files\Strony\homepage && python -m http.server 8180"

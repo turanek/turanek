@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form action="https://www.google.com/search" method="get">
+    <input id="q" name="q" type="text" required autofocus>
+    <!--<input type="submit" value="🔎">-->
+  </form>
+
+  <div id="links"></div>
+  
+  <script>
+    bookmarks = [
+      {
+        name: "Google ",
+        links: [
+          "https://www.google.com",
+          "https://www.youtube.com",
+          "https://drive.google.com",
+          "https://photos.google.com",
+          "https://mail.google.com",
+          "https://translate.google.com",
+          "https://calendar.google.com",
+            "https://skmedix.pl"
+        ]
+      },
+      {
+        name: "AI 🤖",
+        links: [
+          "https://chatgpt.com",
+          "https://gemini.google.com",
+          "https://chat.deepseek.com/",
+          "https://copilot.microsoft.com/"
+        ]
+      },
+      {
+        name: "Sklepy 🏪🛒",
+        links: [
+          "https://www.olx.pl",
+          "https://allegro.pl",
+          "https://www.x-kom.pl/",
+          "https://www.mediaexpert.pl/",
+          "https://www.morele.net/"
+        ]
+      },
+      {
+        name: "Narzędzia ⚙️🧰🛠️",
+        links:[
+          "https://my.zerotier.com",
+          "https://winiso.pl/",
+          "https://online-fix.me/",
+        ]
+      },
+      {
+        name: "Społeczność 🏙️🌍",
+        links:[
+          "https://www.facebook.com/",
+          "https://www.messenger.com/",
+          "https://discord.com/",
+          "https://www.youtube.com"
+        ]
+      }
+    ];
+    const links = document.getElementById("links");
+    bookmarks.forEach(category => {
+      const categoryDiv = document.createElement("div");
+      categoryDiv.classList.add("category");
+      const span = document.createElement("span");
+      span.innerHTML = category.name + "<br>";
+      categoryDiv.append(span);
+      category.links.forEach(link => {
+        const a = document.createElement("a");
+        a.href = link;
+        const icon = document.createElement("img");
+        icon.src = "https://t2.gstatic.com/faviconV2?client=SOCIAL&url=" + link + "&size=32";
+        icon.alt = link;
+        icon.height = 48;
+        links.appendChild(categoryDiv);
+        a.appendChild(icon);
+        categoryDiv.appendChild(a);
+      });
+    });
+  </script>
+</body>
+</html>
